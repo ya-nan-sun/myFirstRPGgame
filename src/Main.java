@@ -7,10 +7,17 @@ import Utils.Announcer;
 
 public class Main {
     public static void main(String[] args) throws InterruptedException {
+        double num = 1.0;
+        for (int i = 1; i < 366; i++) {
+            num *= (365.0 - i + 1.0) / 365;
+            System.out.println("n = " + i + " gives " + num);
+        }
+
         Entity fighterOne = new Knight("Michael");
         Entity fighterTwo = new Rawr("Billy Bob");
 
         play(fighterOne, fighterTwo);
+
     }
 
     static void play(Entity fOne, Entity fTwo) {
@@ -33,7 +40,6 @@ public class Main {
 
         System.out.println(((playerTurn == 1) ? fTwo.getName() : fOne.getName()) + " wins the battle");
     }
-    
 
     public static void getCombattantStatus(Entity fOne, Entity fTwo) {
 
